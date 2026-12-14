@@ -14,10 +14,19 @@ cask "claude-accounts" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Claude Accounts.app"
   binary "#{appdir}/Claude Accounts.app/Contents/Resources/claude-switch"
+
+  # The app is not notarized. Homebrew puts the quarantine flag on it, so macOS refuses to open
+  # it and kills the bundled claude-switch script. Homebrew 5 removed `--no-quarantine` from its
+  # commands, so the cask removes the flag itself after every install and upgrade.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Claude Accounts.app"],
+                   sudo: false
+  end
 
   # Saved logins and settings. Session backups in ~/Backups/claude-sessions are never touched.
   zap trash: [

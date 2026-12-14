@@ -7,7 +7,7 @@ Homebrew tap for macOS apps by [@himkit](https://github.com/himkit).
 | [`claude-accounts`](Casks/claude-accounts.rb) | Menu bar app that switches the Claude desktop app between accounts | [himkit/claude-accounts](https://github.com/himkit/claude-accounts) |
 | [`openkey`](Casks/openkey.rb) | Vietnamese input method, macOS fork with event-tap and terminal fixes | [himkit/openkey-macos](https://github.com/himkit/openkey-macos) |
 
-Neither app is notarized, so install them with `--no-quarantine` (see each section).
+Neither app is notarized; each section says how its cask handles the macOS quarantine flag.
 
 ## Claude Accounts
 
@@ -24,11 +24,13 @@ with `brew info --cask himkit/tap/claude-accounts`.
 ```bash
 brew tap himkit/tap
 brew trust himkit/tap          # if your Homebrew asks
-brew install --cask --no-quarantine himkit/tap/claude-accounts
+brew install --cask himkit/tap/claude-accounts
 ```
 
-> **Use `--no-quarantine`.** The app is not notarized. Without the flag, macOS
-> Gatekeeper says it "cannot be opened" the first time.
+> The app is not notarized. Homebrew 5 removed `--no-quarantine` from its commands
+> (current Homebrew refuses the flag), so the cask removes the quarantine flag itself
+> after every install and upgrade. Without that, macOS refuses to open the app and
+> kills the `claude-switch` script.
 
 The app goes to `/Applications` (or your `brew --appdir`), and `claude-switch` is
 linked into your Homebrew `bin`. Open the app once; **Open at login** is in its
@@ -37,7 +39,7 @@ Settings.
 ### Update
 
 ```bash
-brew upgrade --cask --no-quarantine himkit/tap/claude-accounts
+brew upgrade --cask himkit/tap/claude-accounts
 ```
 
 The app's own **Update** button installs a second copy in `~/Applications`. If you
