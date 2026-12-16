@@ -1,6 +1,6 @@
 cask "claude-accounts" do
-  version "1.4.2"
-  sha256 "f3981539804e539b2c14be39544216820a44f0b24df5b224431838c8c08a7301"
+  version "1.4.3"
+  sha256 "55091568e09ec9384fad5486d812d17b24aa9a3f0be7cde8922f7b6cc0381426"
 
   url "https://github.com/himkit/claude-accounts/releases/download/v#{version}/Claude-Accounts-v#{version}.zip"
   name "Claude Accounts"
